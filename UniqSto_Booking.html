@@ -1,0 +1,1339 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <!-- Updated viewport for iOS notch safe-areas & smooth mobile scaling -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  
+  <!-- iOS Safari & Home Screen Web App Support -->
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="Atelier Terra" />
+  <meta name="format-detection" content="telephone=no" />
+  <meta name="theme-color" content="#F5EFE6" />
+
+  <title>ATELIER TERRA | Fashion Styling & Bespoke Fitting Reservations</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Font Awesome for clean UI & fashion icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <script>
+    // Configure Tailwind with custom earth-tone tokens & strict Calibri typography
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            sand: '#F5EFE6',
+            cream: '#FAF7F2',
+            terracotta: '#B86B4B',
+            terracottaDark: '#A0583C',
+            olive: '#556B2F',
+            sage: '#6B7B5E',
+            espresso: '#3A2E25',
+            espressoLight: '#635347',
+            taupe: '#D9CEC1',
+            taupeLight: '#EAE1D5',
+          },
+          fontFamily: {
+            calibri: ['Calibri', 'Candara', 'Segoe UI', 'Optima', 'Arial', 'sans-serif'],
+          },
+          boxShadow: {
+            soft: '0 10px 30px -10px rgba(58, 46, 37, 0.08)',
+            card: '0 4px 20px -2px rgba(58, 46, 37, 0.06)',
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    /* Enforce Calibri across the entire application */
+    * {
+      font-family: 'Calibri', 'Candara', 'Segoe UI', 'Optima', 'Arial', sans-serif;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    /* Prevent iOS Safari auto-zoom on form inputs (requires >= 16px) */
+    input, textarea, select {
+      font-size: 16px !important;
+      -webkit-appearance: none;
+      appearance: none;
+    }
+
+    /* Native touch responsiveness on iOS */
+    button, a {
+      touch-action: manipulation;
+    }
+
+    /* iOS Safe-Area Insets for notched iPhones */
+    body {
+      padding-left: env(safe-area-inset-left);
+      padding-right: env(safe-area-inset-right);
+      padding-bottom: env(safe-area-inset-bottom);
+    }
+
+    /* Smooth momentum scrolling inside modals on iOS */
+    .ios-scroll {
+      -webkit-overflow-scrolling: touch;
+    }
+
+    /* Custom subtle scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #F5EFE6;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #D9CEC1;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #B86B4B;
+    }
+  </style>
+</head>
+<body class="bg-sand text-espresso antialiased selection:bg-terracotta selection:text-cream overflow-x-hidden">
+
+  <!-- Toast Notification Banner (Replaces native alert) -->
+  <div id="toast-banner" class="fixed bottom-5 right-5 left-5 sm:left-auto z-50 transform translate-y-28 opacity-0 transition-all duration-300 pointer-events-none sm:max-w-sm">
+    <div class="bg-espresso text-cream px-5 py-3.5 rounded-2xl shadow-xl border border-taupe/30 flex items-center gap-3">
+      <div id="toast-icon" class="w-8 h-8 rounded-full bg-terracotta flex items-center justify-center shrink-0">
+        <i class="fa-solid fa-check text-sm"></i>
+      </div>
+      <div class="text-sm leading-snug" id="toast-message">Notification message</div>
+    </div>
+  </div>
+
+  <!-- Navigation Bar -->
+  <header class="sticky top-0 z-40 bg-sand/90 backdrop-blur-md border-b border-taupe">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-20">
+        <!-- Brand Logo -->
+        <a href="#" class="flex items-center gap-3 group">
+          <div class="w-10 h-10 rounded-xl bg-terracotta text-cream flex items-center justify-center shadow-sm group-hover:bg-terracottaDark transition-colors">
+            <i class="fa-solid fa-scissors text-lg"></i>
+          </div>
+          <div>
+            <span class="block text-xl font-bold tracking-widest text-espresso leading-none">ATELIER TERRA</span>
+            <span class="block text-xs tracking-wider text-espressoLight uppercase mt-0.5">Fashion & Bespoke Studio</span>
+          </div>
+        </a>
+
+        <!-- Desktop Navigation Links -->
+        <nav class="hidden md:flex items-center gap-8 text-base font-medium text-espressoLight">
+          <a href="#why-online" class="hover:text-terracotta transition-colors">Why Book Online</a>
+          <a href="#services" class="hover:text-terracotta transition-colors">Styling Services</a>
+          <a href="#booking-portal" class="hover:text-terracotta transition-colors">Live Schedule</a>
+          <a href="#studio-info" class="hover:text-terracotta transition-colors">Studio Info</a>
+        </nav>
+
+        <!-- Primary Nav CTA -->
+        <div class="flex items-center gap-3">
+          <a href="#booking-portal" class="inline-flex items-center gap-2 bg-terracotta hover:bg-terracottaDark text-cream font-bold px-5 py-2.5 rounded-xl shadow-sm transition-all transform hover:-translate-y-0.5">
+            <i class="fa-regular fa-calendar-check"></i>
+            <span>Reserve Spot</span>
+          </a>
+          <!-- Mobile Menu Button -->
+          <button id="mobile-menu-btn" type="button" aria-label="Toggle Menu" class="md:hidden p-2.5 rounded-xl border border-taupe bg-cream text-espresso hover:bg-taupeLight transition-colors">
+            <i class="fa-solid fa-bars text-lg"></i>
+          </button>
+        </div>
+      </div>
+
+      <!-- Mobile Dropdown Navigation -->
+      <div id="mobile-menu" class="hidden md:hidden pb-4 pt-2 border-t border-taupe/60 space-y-2">
+        <a href="#why-online" class="mobile-nav-link block px-3 py-2.5 rounded-xl text-espresso hover:bg-cream font-medium">Why Book Online</a>
+        <a href="#services" class="mobile-nav-link block px-3 py-2.5 rounded-xl text-espresso hover:bg-cream font-medium">Styling Services</a>
+        <a href="#booking-portal" class="mobile-nav-link block px-3 py-2.5 rounded-xl text-espresso hover:bg-cream font-medium">Live Schedule</a>
+        <a href="#studio-info" class="mobile-nav-link block px-3 py-2.5 rounded-xl text-espresso hover:bg-cream font-medium">Studio Info</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="relative pt-10 pb-16 lg:pt-16 lg:pb-24 overflow-hidden">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+        
+        <!-- Left Column: Hero Messaging -->
+        <div class="lg:col-span-7 space-y-6">
+          <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-cream border border-taupe text-sm font-semibold text-olive shadow-xs">
+            <span class="w-2 h-2 rounded-full bg-olive animate-pulse"></span>
+            <span>Instant Online Reservations • No Waiting on DMs</span>
+          </div>
+
+          <h1 class="text-4xl sm:text-5xl lg:text-6xl font-bold text-espresso leading-tight tracking-tight">
+            Skip the WhatsApp DMs. <span class="text-terracotta">Reserve Your Fitting Spot</span> in Seconds.
+          </h1>
+
+          <p class="text-lg sm:text-xl text-espressoLight leading-relaxed max-w-2xl">
+            View real-time stylist availability, lock in your private fitting suite, and receive instant confirmation—without waiting hours for back-and-forth chat replies.
+          </p>
+
+          <!-- Action Buttons -->
+          <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-4 pt-2">
+            <a href="#booking-portal" class="inline-flex items-center justify-center gap-2.5 bg-terracotta hover:bg-terracottaDark text-cream text-lg font-bold px-7 py-4 rounded-2xl shadow-soft transition-all transform hover:-translate-y-0.5">
+              <span>Book Your Session Now</span>
+              <i class="fa-solid fa-arrow-right"></i>
+            </a>
+            <a href="#services" class="inline-flex items-center justify-center gap-2 bg-cream hover:bg-taupeLight text-espresso border border-taupe text-lg font-semibold px-7 py-4 rounded-2xl transition-colors">
+              <span>Explore Services</span>
+            </a>
+          </div>
+
+          <!-- Trust Metrics -->
+          <div class="grid grid-cols-3 gap-4 pt-4 border-t border-taupe max-w-lg">
+            <div>
+              <p class="text-2xl font-bold text-espresso">100%</p>
+              <p class="text-sm text-espressoLight">Real-Time Slots</p>
+            </div>
+            <div>
+              <p class="text-2xl font-bold text-terracotta">< 30 sec</p>
+              <p class="text-sm text-espressoLight">Booking Time</p>
+            </div>
+            <div>
+              <p class="text-2xl font-bold text-olive">4.9 ★</p>
+              <p class="text-sm text-espressoLight">Client Experience</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Column: Live Studio Availability Showcase Card -->
+        <div class="lg:col-span-5">
+          <div class="bg-cream rounded-3xl border border-taupe p-6 sm:p-8 shadow-soft relative">
+            <div class="flex items-center justify-between pb-5 mb-5 border-b border-taupe">
+              <div>
+                <span class="text-xs font-bold uppercase tracking-wider text-sage">Live Studio Board</span>
+                <h2 class="text-xl font-bold text-espresso mt-0.5" id="hero-board-date">Today's Open Fitting Suites</h2>
+              </div>
+              <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-olive/10 text-olive text-xs font-bold">
+                <i class="fa-solid fa-circle text-[8px]"></i> Live Sync
+              </span>
+            </div>
+
+            <!-- Studio Visual Banner -->
+            <div class="relative rounded-2xl overflow-hidden mb-5 border border-taupe/70 h-44 bg-taupeLight">
+              <img 
+                src="https://images.unsplash.com/photo-1558769132-cb1aea458c5e?auto=format&fit=crop&w=900&q=80" 
+                onerror="this.onerror=null;this.src='https://placehold.co/800x400/EAE1D5/3A2E25?text=Atelier+Terra+Private+Suite';" 
+                alt="Atelier Terra Warm Fashion Studio Interior" 
+                class="w-full h-full object-cover"
+              />
+              <div class="absolute inset-0 bg-gradient-to-t from-espresso/75 via-espresso/20 to-transparent flex items-end p-4">
+                <div class="text-cream">
+                  <p class="text-xs uppercase tracking-wider opacity-90">Private Styling Lounge</p>
+                  <p class="font-bold text-base">Complimentary herbal tea & 1-on-1 fabric consultation</p>
+                </div>
+              </div>
+            </div>
+
+            <!-- Quick Live Slots Preview -->
+            <div class="space-y-3">
+              <div class="flex items-center justify-between text-sm font-semibold text-espressoLight">
+                <span>Next Available Slots:</span>
+                <span class="text-terracotta" id="hero-open-count">4 spots remaining today</span>
+              </div>
+
+              <div id="hero-quick-slots" class="grid grid-cols-2 gap-2.5">
+                <!-- Populated dynamically via JS -->
+              </div>
+
+              <p class="text-xs text-espressoLight pt-2 flex items-center gap-1.5">
+                <i class="fa-solid fa-bolt text-terracotta"></i>
+                <span>Tap any open slot above to jump straight to confirmation.</span>
+              </p>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Why Book Direct vs WhatsApp DM Comparison Strip -->
+  <section id="why-online" class="py-14 bg-cream border-y border-taupe">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-3xl mx-auto mb-12">
+        <span class="text-xs font-bold uppercase tracking-widest text-terracotta">Seamless Scheduling</span>
+        <h2 class="text-3xl sm:text-4xl font-bold text-espresso mt-1">Why Reserve Online Instead of DMing?</h2>
+        <p class="text-espressoLight text-lg mt-2">
+          We replaced slow manual WhatsApp back-and-forth with an instant, transparent reservation portal built for your convenience.
+        </p>
+      </div>
+
+      <!-- 4 Feature Cards -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 mb-10">
+        <div class="bg-sand rounded-2xl p-6 border border-taupe shadow-card">
+          <div class="w-12 h-12 rounded-xl bg-terracotta/15 text-terracotta flex items-center justify-center text-xl mb-4">
+            <i class="fa-solid fa-calendar-days"></i>
+          </div>
+          <h3 class="text-xl font-bold text-espresso mb-2">Live Calendar Visibility</h3>
+          <p class="text-espressoLight text-base leading-relaxed">
+            See exact open hours across all stylists immediately without asking "Are you free this Saturday?"
+          </p>
+        </div>
+
+        <div class="bg-sand rounded-2xl p-6 border border-taupe shadow-card">
+          <div class="w-12 h-12 rounded-xl bg-olive/15 text-olive flex items-center justify-center text-xl mb-4">
+            <i class="fa-solid fa-circle-check"></i>
+          </div>
+          <h3 class="text-xl font-bold text-espresso mb-2">Instant Confirmation</h3>
+          <p class="text-espressoLight text-base leading-relaxed">
+            Your fitting suite is locked the second you submit—no waiting hours for a manual reply while someone else takes your spot.
+          </p>
+        </div>
+
+        <div class="bg-sand rounded-2xl p-6 border border-taupe shadow-card">
+          <div class="w-12 h-12 rounded-xl bg-terracotta/15 text-terracotta flex items-center justify-center text-xl mb-4">
+            <i class="fa-solid fa-comments"></i>
+          </div>
+          <h3 class="text-xl font-bold text-espresso mb-2">Zero Chat Back-and-Forth</h3>
+          <p class="text-espressoLight text-base leading-relaxed">
+            Pick your service, stylist, date, and share sizing notes in one clean flow—no repeating details in long message threads.
+          </p>
+        </div>
+
+        <div class="bg-sand rounded-2xl p-6 border border-taupe shadow-card">
+          <div class="w-12 h-12 rounded-xl bg-olive/15 text-olive flex items-center justify-center text-xl mb-4">
+            <i class="fa-solid fa-bell"></i>
+          </div>
+          <h3 class="text-xl font-bold text-espresso mb-2">Automated Reminders</h3>
+          <p class="text-espressoLight text-base leading-relaxed">
+            Receive a digital booking pass immediately plus an automated WhatsApp & email reminder 24 hours before your visit.
+          </p>
+        </div>
+      </div>
+
+      <!-- Direct Comparison Pill Bar -->
+      <div class="bg-sand rounded-2xl border border-taupe p-5 sm:p-6 flex flex-col md:flex-row items-center justify-between gap-4">
+        <div class="flex items-center gap-3 text-espressoLight">
+          <span class="w-8 h-8 rounded-full bg-taupeLight flex items-center justify-center text-espresso shrink-0">
+            <i class="fa-brands fa-whatsapp"></i>
+          </span>
+          <span class="text-sm sm:text-base"><strong class="text-espresso">Old Way (WhatsApp DM):</strong> 4–12 hours wait time, double-booked slots, manual detail entry.</span>
+        </div>
+        <div class="hidden md:block text-taupe font-bold">VS</div>
+        <div class="flex items-center gap-3 text-olive">
+          <span class="w-8 h-8 rounded-full bg-olive text-cream flex items-center justify-center shrink-0">
+            <i class="fa-solid fa-bolt"></i>
+          </span>
+          <span class="text-sm sm:text-base"><strong class="text-espresso">Atelier Direct Portal:</strong> 30-second self-booking, guaranteed private suite, instant pass.</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Curated Fashion Services Grid -->
+  <section id="services" class="py-16 lg:py-20">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-4">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-widest text-sage">Tailored Experiences</span>
+          <h2 class="text-3xl sm:text-4xl font-bold text-espresso mt-1">Curated Fashion & Styling Services</h2>
+        </div>
+        <p class="text-espressoLight text-base sm:text-lg max-w-md">
+          Select any session below to automatically pre-fill your appointment in our live reservation portal.
+        </p>
+      </div>
+
+      <div id="services-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+        <!-- Rendered dynamically from JS service catalog -->
+      </div>
+    </div>
+  </section>
+
+  <!-- Interactive Advance Booking Widget -->
+  <section id="booking-portal" class="py-16 lg:py-24 bg-cream border-t border-taupe">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-3xl mx-auto mb-12">
+        <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-terracotta/10 text-terracotta text-xs font-bold uppercase tracking-wider mb-2">
+          <i class="fa-regular fa-clock"></i> Instant Slot Reservation
+        </span>
+        <h2 class="text-3xl sm:text-4xl font-bold text-espresso">Reserve Your Fitting Spot in Advance</h2>
+        <p class="text-espressoLight text-lg mt-2">
+          Complete the 4 simple steps below to lock in your private appointment immediately.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+        
+        <!-- Left 8 Columns: Multi-Step Interactive Form -->
+        <div class="lg:col-span-8 space-y-6">
+          
+          <!-- STEP 1: Choose Service -->
+          <div class="bg-sand rounded-3xl border border-taupe p-6 sm:p-7 shadow-card">
+            <div class="flex items-center gap-3 mb-5">
+              <span class="w-8 h-8 rounded-full bg-terracotta text-cream font-bold flex items-center justify-center text-sm">1</span>
+              <h3 class="text-xl font-bold text-espresso">Choose Your Fashion Service</h3>
+            </div>
+            <div id="booking-service-pills" class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <!-- Service selection pills populated by JS -->
+            </div>
+          </div>
+
+          <!-- STEP 2: Select Stylist / Tailor -->
+          <div class="bg-sand rounded-3xl border border-taupe p-6 sm:p-7 shadow-card">
+            <div class="flex items-center gap-3 mb-5">
+              <span class="w-8 h-8 rounded-full bg-terracotta text-cream font-bold flex items-center justify-center text-sm">2</span>
+              <h3 class="text-xl font-bold text-espresso">Select Your Stylist or Master Tailor</h3>
+            </div>
+            <div id="booking-stylist-grid" class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+              <!-- Stylist cards populated by JS -->
+            </div>
+          </div>
+
+          <!-- STEP 3: Pick Date & Real-Time Time Slot -->
+          <div class="bg-sand rounded-3xl border border-taupe p-6 sm:p-7 shadow-card">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-5">
+              <div class="flex items-center gap-3">
+                <span class="w-8 h-8 rounded-full bg-terracotta text-cream font-bold flex items-center justify-center text-sm">3</span>
+                <h3 class="text-xl font-bold text-espresso">Pick Date & Available Time Slot</h3>
+              </div>
+              <div class="flex items-center gap-4 text-xs font-semibold">
+                <span class="flex items-center gap-1.5 text-olive">
+                  <span class="w-2.5 h-2.5 rounded-full bg-olive"></span> Available
+                </span>
+                <span class="flex items-center gap-1.5 text-espressoLight opacity-60">
+                  <span class="w-2.5 h-2.5 rounded-full bg-taupe"></span> Booked
+                </span>
+              </div>
+            </div>
+
+            <!-- Horizontal Upcoming Dates Strip -->
+            <div class="mb-6">
+              <label class="block text-sm font-bold text-espressoLight mb-2.5">Select Appointment Date (Next 7 Days)</label>
+              <div id="date-selector-strip" class="grid grid-cols-3 sm:grid-cols-7 gap-2.5">
+                <!-- Date pills populated by JS -->
+              </div>
+            </div>
+
+            <!-- Time Slots Grouped by Period -->
+            <div class="space-y-4">
+              <div>
+                <p class="text-xs font-bold uppercase tracking-wider text-espressoLight mb-2">Morning Sessions</p>
+                <div id="slots-morning" class="grid grid-cols-2 sm:grid-cols-3 gap-2.5"></div>
+              </div>
+              <div>
+                <p class="text-xs font-bold uppercase tracking-wider text-espressoLight mb-2">Afternoon Sessions</p>
+                <div id="slots-afternoon" class="grid grid-cols-2 sm:grid-cols-3 gap-2.5"></div>
+              </div>
+              <div>
+                <p class="text-xs font-bold uppercase tracking-wider text-espressoLight mb-2">Evening Sessions</p>
+                <div id="slots-evening" class="grid grid-cols-2 sm:grid-cols-3 gap-2.5"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- STEP 4: Client Details -->
+          <div class="bg-sand rounded-3xl border border-taupe p-6 sm:p-7 shadow-card">
+            <div class="flex items-center gap-3 mb-5">
+              <span class="w-8 h-8 rounded-full bg-terracotta text-cream font-bold flex items-center justify-center text-sm">4</span>
+              <h3 class="text-xl font-bold text-espresso">Your Contact & Fitting Notes</h3>
+            </div>
+
+            <form id="booking-form" class="space-y-4" novalidate>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                  <label for="client-name" class="block text-sm font-bold text-espresso mb-1.5">Full Name <span class="text-terracotta">*</span></label>
+                  <input type="text" id="client-name" autocomplete="name" required placeholder="e.g., Nurul Aisyah" class="w-full px-4 py-3 rounded-xl bg-cream border border-taupe text-espresso placeholder-espressoLight/60 focus:outline-none focus:border-terracotta focus:ring-2 focus:ring-terracotta/20 transition-all" />
+                </div>
+                <div>
+                  <label for="client-phone" class="block text-sm font-bold text-espresso mb-1.5">WhatsApp / Mobile Number <span class="text-terracotta">*</span></label>
+                  <input type="tel" id="client-phone" autocomplete="tel" inputmode="tel" required placeholder="e.g., +60 12-345 6789" class="w-full px-4 py-3 rounded-xl bg-cream border border-taupe text-espresso placeholder-espressoLight/60 focus:outline-none focus:border-terracotta focus:ring-2 focus:ring-terracotta/20 transition-all" />
+                  <p class="text-xs text-espressoLight mt-1">Used solely for your automated instant confirmation & reminder.</p>
+                </div>
+              </div>
+
+              <div>
+                <label for="client-email" class="block text-sm font-bold text-espresso mb-1.5">Email Address <span class="text-terracotta">*</span></label>
+                <input type="email" id="client-email" autocomplete="email" inputmode="email" autocapitalize="none" required placeholder="e.g., aisyah@example.com" class="w-full px-4 py-3 rounded-xl bg-cream border border-taupe text-espresso placeholder-espressoLight/60 focus:outline-none focus:border-terracotta focus:ring-2 focus:ring-terracotta/20 transition-all" />
+              </div>
+
+              <div>
+                <label for="client-notes" class="block text-sm font-bold text-espresso mb-1.5">Style Preferences, Occasion, or Measurements (Optional)</label>
+                <textarea id="client-notes" rows="3" placeholder="Tell us about your upcoming event, preferred fabrics, or specific garments you'd like prepared before you arrive..." class="w-full px-4 py-3 rounded-xl bg-cream border border-taupe text-espresso placeholder-espressoLight/60 focus:outline-none focus:border-terracotta focus:ring-2 focus:ring-terracotta/20 transition-all"></textarea>
+              </div>
+            </form>
+          </div>
+
+        </div>
+
+        <!-- Right 4 Columns: Sticky Live Booking Summary Card -->
+        <div class="lg:col-span-4 lg:sticky lg:top-24">
+          <div class="bg-sand rounded-3xl border-2 border-terracotta/40 p-6 sm:p-7 shadow-soft">
+            <div class="flex items-center justify-between pb-4 mb-5 border-b border-taupe">
+              <h3 class="text-xl font-bold text-espresso">Reservation Summary</h3>
+              <span class="px-2.5 py-1 rounded-lg bg-olive/15 text-olive text-xs font-bold">Instant Lock</span>
+            </div>
+
+            <div class="space-y-4 text-base">
+              <!-- Selected Service -->
+              <div class="flex items-start justify-between gap-3">
+                <span class="text-espressoLight text-sm">Service</span>
+                <div class="text-right">
+                  <p id="summary-service" class="font-bold text-espresso">Bespoke Tailoring & Fittings</p>
+                  <p id="summary-duration" class="text-xs text-sage font-semibold">60 mins private session</p>
+                </div>
+              </div>
+
+              <!-- Selected Stylist -->
+              <div class="flex items-center justify-between gap-3 pt-3 border-t border-taupe/60">
+                <span class="text-espressoLight text-sm">Stylist / Tailor</span>
+                <span id="summary-stylist" class="font-bold text-espresso">Any Available Specialist</span>
+              </div>
+
+              <!-- Selected Date -->
+              <div class="flex items-center justify-between gap-3 pt-3 border-t border-taupe/60">
+                <span class="text-espressoLight text-sm">Date</span>
+                <span id="summary-date" class="font-bold text-espresso">Today</span>
+              </div>
+
+              <!-- Selected Time -->
+              <div class="flex items-center justify-between gap-3 pt-3 border-t border-taupe/60">
+                <span class="text-espressoLight text-sm">Time Slot</span>
+                <span id="summary-time" class="font-bold text-terracotta">Select a time slot</span>
+              </div>
+
+              <!-- Client Name Preview -->
+              <div class="flex items-center justify-between gap-3 pt-3 border-t border-taupe/60">
+                <span class="text-espressoLight text-sm">Guest</span>
+                <span id="summary-guest" class="font-semibold text-espresso truncate max-w-[180px]">Not entered yet</span>
+              </div>
+
+              <!-- Total Fee -->
+              <div class="pt-4 mt-2 border-t-2 border-dashed border-taupe flex items-baseline justify-between">
+                <div>
+                  <span class="block text-sm font-bold text-espresso">Session Fee</span>
+                  <span class="block text-xs text-espressoLight">Redeemable toward bespoke orders</span>
+                </div>
+                <span id="summary-price" class="text-2xl font-bold text-terracotta">$45</span>
+              </div>
+            </div>
+
+            <!-- Validation Error Box -->
+            <div id="booking-error-box" class="hidden mt-4 p-3.5 rounded-xl bg-terracotta/15 border border-terracotta text-terracottaDark text-sm font-semibold flex items-start gap-2.5">
+              <i class="fa-solid fa-circle-exclamation mt-0.5"></i>
+              <span id="booking-error-text">Please complete all required fields.</span>
+            </div>
+
+            <!-- Submit CTA Button -->
+            <button id="confirm-booking-btn" type="button" class="w-full mt-6 bg-terracotta hover:bg-terracottaDark text-cream font-bold text-lg py-4 px-6 rounded-2xl shadow-soft transition-all transform hover:-translate-y-0.5 flex items-center justify-center gap-2.5 cursor-pointer">
+              <i class="fa-solid fa-calendar-check"></i>
+              <span>Confirm Advance Booking</span>
+            </button>
+
+            <p class="text-xs text-center text-espressoLight mt-3.5 flex items-center justify-center gap-1.5">
+              <i class="fa-solid fa-shield-halved text-olive"></i>
+              <span>Free rescheduling up to 12 hours prior</span>
+            </p>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer id="studio-info" class="bg-espresso text-cream pt-14 pb-10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-10 pb-10 border-b border-cream/15">
+        
+        <!-- Brand Column -->
+        <div class="space-y-4">
+          <div class="flex items-center gap-3">
+            <div class="w-9 h-9 rounded-xl bg-terracotta text-cream flex items-center justify-center">
+              <i class="fa-solid fa-scissors"></i>
+            </div>
+            <span class="text-xl font-bold tracking-widest">ATELIER TERRA</span>
+          </div>
+          <p class="text-cream/80 text-base leading-relaxed max-w-sm">
+            Modern bespoke tailoring, bridal couture consultations, and personal wardrobe styling—reserved effortlessly online with zero DM delays.
+          </p>
+        </div>
+
+        <!-- Studio Location & Hours -->
+        <div class="space-y-3">
+          <h4 class="text-lg font-bold text-taupe">Studio Location & Hours</h4>
+          <p class="text-cream/85 text-base flex items-start gap-2.5">
+            <i class="fa-solid fa-location-dot text-terracotta mt-1"></i>
+            <span>Suite 3A, Heritage Courtyard, Alam Nusantara, 40170 Shah Alam, Selangor</span>
+          </p>
+          <p class="text-cream/85 text-base flex items-center gap-2.5">
+            <i class="fa-regular fa-clock text-terracotta"></i>
+            <span>Tue – Sun: 10:00 AM – 8:00 PM (Closed Mondays)</span>
+          </p>
+        </div>
+
+        <!-- Studio Policy -->
+        <div class="space-y-3">
+          <h4 class="text-lg font-bold text-taupe">Reservation Policy</h4>
+          <ul class="space-y-2 text-cream/80 text-sm">
+            <li class="flex items-start gap-2">
+              <i class="fa-solid fa-check text-sage mt-1"></i>
+              <span>All online bookings receive an instant digital pass and automated WhatsApp/Email receipt.</span>
+            </li>
+            <li class="flex items-start gap-2">
+              <i class="fa-solid fa-check text-sage mt-1"></i>
+              <span>100% of consultation fees are credited toward custom garments or styling packages.</span>
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="pt-6 flex flex-col sm:flex-row items-center justify-between text-sm text-cream/65 gap-4">
+        <p>© 2026 ATELIER TERRA Fashion Studio. All rights reserved.</p>
+        <p>Direct Online Reservation System • Powered by Instant Sync</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Instant Booking Confirmation Ticket Modal -->
+  <div id="confirmation-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-espresso/70 backdrop-blur-xs overflow-y-auto ios-scroll">
+    <div class="bg-cream rounded-3xl border border-taupe max-w-lg w-full p-6 sm:p-8 shadow-2xl relative my-auto transform transition-all">
+      
+      <!-- Close Button -->
+      <button id="close-modal-btn" type="button" aria-label="Close Modal" class="absolute top-5 right-5 w-10 h-10 rounded-full bg-sand hover:bg-taupeLight text-espresso flex items-center justify-center transition-colors cursor-pointer">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+
+      <!-- Success Header -->
+      <div class="text-center mb-6">
+        <div class="w-16 h-16 rounded-full bg-olive text-cream flex items-center justify-center text-3xl mx-auto mb-4 shadow-md">
+          <i class="fa-solid fa-check"></i>
+        </div>
+        <span class="inline-block px-3 py-1 rounded-full bg-olive/15 text-olive text-xs font-bold uppercase tracking-wider mb-1">
+          Spot Reserved • Instant Confirmation
+        </span>
+        <h3 class="text-2xl sm:text-3xl font-bold text-espresso">You're Booked at Atelier Terra!</h3>
+        <p class="text-espressoLight text-base mt-1">
+          No WhatsApp follow-up needed—your private fitting suite is officially locked in.
+        </p>
+      </div>
+
+      <!-- Digital Pass Ticket Card -->
+      <div class="bg-sand rounded-2xl border border-taupe p-5 space-y-3.5 relative">
+        <div class="flex items-center justify-between pb-3 border-b border-dashed border-taupe">
+          <div>
+            <span class="text-xs uppercase tracking-wider text-espressoLight block">Booking Reference ID</span>
+            <span id="modal-ref-id" class="text-lg font-bold text-terracotta tracking-wider">#AT-84920</span>
+          </div>
+          <button id="copy-ref-btn" type="button" class="px-3 py-2 rounded-lg bg-cream hover:bg-taupeLight border border-taupe text-xs font-bold text-espresso flex items-center gap-1.5 transition-colors cursor-pointer">
+            <i class="fa-regular fa-copy"></i>
+            <span>Copy ID</span>
+          </button>
+        </div>
+
+        <div class="grid grid-cols-2 gap-3 text-sm">
+          <div>
+            <span class="text-xs text-espressoLight block">Client Name</span>
+            <span id="modal-client-name" class="font-bold text-espresso">-</span>
+          </div>
+          <div>
+            <span class="text-xs text-espressoLight block">Automated Receipt Sent To</span>
+            <span id="modal-client-phone" class="font-bold text-espresso">-</span>
+          </div>
+          <div>
+            <span class="text-xs text-espressoLight block">Service</span>
+            <span id="modal-service" class="font-bold text-espresso">-</span>
+          </div>
+          <div>
+            <span class="text-xs text-espressoLight block">Stylist / Tailor</span>
+            <span id="modal-stylist" class="font-bold text-espresso">-</span>
+          </div>
+          <div>
+            <span class="text-xs text-espressoLight block">Date</span>
+            <span id="modal-date" class="font-bold text-espresso">-</span>
+          </div>
+          <div>
+            <span class="text-xs text-espressoLight block">Reserved Time</span>
+            <span id="modal-time" class="font-bold text-olive">-</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Modal Action Buttons -->
+      <div class="mt-6 flex flex-col sm:flex-row gap-3">
+        <button id="download-ics-btn" type="button" class="flex-1 bg-olive hover:bg-sage text-cream font-bold py-3.5 px-5 rounded-xl transition-colors flex items-center justify-center gap-2 cursor-pointer">
+          <i class="fa-regular fa-calendar-plus"></i>
+          <span>Add to Apple / Google Calendar</span>
+        </button>
+        <button id="book-another-btn" type="button" class="flex-1 bg-sand hover:bg-taupeLight border border-taupe text-espresso font-bold py-3.5 px-5 rounded-xl transition-colors cursor-pointer">
+          Book Another Spot
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Application Logic -->
+  <script>
+    // =========================================================================
+    // DATA CATALOG: Services, Stylists, & Time Slots
+    // =========================================================================
+    const SERVICES = [
+      {
+        id: 'bespoke-tailoring',
+        title: 'Bespoke Tailoring & Fittings',
+        duration: '60 mins',
+        durationMins: 60,
+        price: 45,
+        icon: 'fa-ruler-combined',
+        badge: 'Most Popular',
+        description: 'Precision body measurements, premium fabric swatch selection, and custom garment fitting in a private suite.'
+      },
+      {
+        id: 'personal-styling',
+        title: 'Personal Styling Session',
+        duration: '90 mins',
+        durationMins: 90,
+        price: 75,
+        icon: 'fa-shirt',
+        badge: '1-on-1',
+        description: 'Curated outfit building tailored to your silhouette, undertone, and lifestyle goals with our lead stylists.'
+      },
+      {
+        id: 'bridal-couture',
+        title: 'Bridal & Event Couture',
+        duration: '120 mins',
+        durationMins: 120,
+        price: 110,
+        icon: 'fa-wand-magic-sparkles',
+        badge: 'VIP Suite',
+        description: 'Dedicated couture consultation, sketch review, and intricate silhouette draping for weddings & galas.'
+      },
+      {
+        id: 'wardrobe-capsule',
+        title: 'Wardrobe Capsule Curation',
+        duration: '75 mins',
+        durationMins: 75,
+        price: 65,
+        icon: 'fa-layer-group',
+        badge: 'Seasonal',
+        description: 'Build an effortless, mix-and-match earth-toned capsule collection designed for year-round versatility.'
+      }
+    ];
+
+    const STYLISTS = [
+      {
+        id: 'any',
+        name: 'Any Available',
+        role: 'Fastest Slot Match',
+        avatarText: 'AT',
+        colorClass: 'bg-olive text-cream'
+      },
+      {
+        id: 'hannah',
+        name: 'Hannah',
+        role: 'Lead Bridal & Couture',
+        avatarText: 'HN',
+        colorClass: 'bg-terracotta text-cream'
+      },
+      {
+        id: 'amir',
+        name: 'Amir',
+        role: 'Master Bespoke Tailor',
+        avatarText: 'AM',
+        colorClass: 'bg-espresso text-cream'
+      },
+      {
+        id: 'sofia',
+        name: 'Sofia',
+        role: 'Personal Stylist',
+        avatarText: 'SF',
+        colorClass: 'bg-sage text-cream'
+      }
+    ];
+
+    const TIME_SLOTS = [
+      { id: '10:00 AM', hour24: 10, min: 0, period: 'morning' },
+      { id: '11:30 AM', hour24: 11, min: 30, period: 'morning' },
+      { id: '01:30 PM', hour24: 13, min: 30, period: 'afternoon' },
+      { id: '03:00 PM', hour24: 15, min: 0, period: 'afternoon' },
+      { id: '04:30 PM', hour24: 16, min: 30, period: 'afternoon' },
+      { id: '06:30 PM', hour24: 18, min: 30, period: 'evening' },
+      { id: '07:45 PM', hour24: 19, min: 45, period: 'evening' }
+    ];
+
+    // Generate next 7 upcoming days using local date components (avoids UTC timezone shift on iOS)
+    function generateUpcomingDates() {
+      const days = [];
+      const dayNames = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+      const monthNames = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+      const baseDate = new Date();
+
+      for (let i = 0; i < 7; i++) {
+        const d = new Date(baseDate.getFullYear(), baseDate.getMonth(), baseDate.getDate() + i);
+        const yyyy = d.getFullYear();
+        const mm = String(d.getMonth() + 1).padStart(2, '0');
+        const dd = String(d.getDate()).padStart(2, '0');
+        const localIsoKey = `${yyyy}-${mm}-${dd}`;
+
+        days.push({
+          key: localIsoKey,
+          dayLabel: i === 0 ? 'Today' : (i === 1 ? 'Tomorrow' : dayNames[d.getDay()]),
+          dateNum: d.getDate(),
+          monthLabel: monthNames[d.getMonth()],
+          fullReadable: `${dayNames[d.getDay()]}, ${d.getDate()} ${monthNames[d.getMonth()]} ${d.getFullYear()}`,
+          rawDate: d
+        });
+      }
+      return days;
+    }
+
+    const UPCOMING_DATES = generateUpcomingDates();
+
+    // =========================================================================
+    // APPLICATION STATE
+    // =========================================================================
+    const state = {
+      selectedServiceId: SERVICES[0].id,
+      selectedStylistId: STYLISTS[0].id,
+      selectedDateKey: UPCOMING_DATES[0].key,
+      selectedTime: null,
+      bookedSlots: {},
+      lastConfirmedBooking: null
+    };
+
+    function seedInitialBookings() {
+      const d0 = UPCOMING_DATES[0].key;
+      const d1 = UPCOMING_DATES[1].key;
+      const d2 = UPCOMING_DATES[2].key;
+
+      state.bookedSlots[`${d0}|any`] = ['11:30 AM', '03:00 PM'];
+      state.bookedSlots[`${d0}|hannah`] = ['10:00 AM', '03:00 PM', '06:30 PM'];
+      state.bookedSlots[`${d0}|amir`] = ['11:30 AM', '01:30 PM'];
+      state.bookedSlots[`${d0}|sofia`] = ['04:30 PM'];
+
+      state.bookedSlots[`${d1}|any`] = ['01:30 PM'];
+      state.bookedSlots[`${d1}|hannah`] = ['01:30 PM', '04:30 PM'];
+      state.bookedSlots[`${d2}|amir`] = ['10:00 AM', '06:30 PM'];
+    }
+
+    function isSlotBooked(dateKey, stylistId, timeStr) {
+      const key = `${dateKey}|${stylistId}`;
+      const list = state.bookedSlots[key] || [];
+      return list.includes(timeStr);
+    }
+
+    function markSlotAsBooked(dateKey, stylistId, timeStr) {
+      const key = `${dateKey}|${stylistId}`;
+      if (!state.bookedSlots[key]) {
+        state.bookedSlots[key] = [];
+      }
+      if (!state.bookedSlots[key].includes(timeStr)) {
+        state.bookedSlots[key].push(timeStr);
+      }
+      if (stylistId !== 'any') {
+        const anyKey = `${dateKey}|any`;
+        if (!state.bookedSlots[anyKey]) state.bookedSlots[anyKey] = [];
+      }
+    }
+
+    // =========================================================================
+    // UI RENDERERS
+    // =========================================================================
+    function renderServicesShowcase() {
+      const grid = document.getElementById('services-grid');
+      grid.innerHTML = SERVICES.map(srv => `
+        <div class="bg-cream rounded-3xl border border-taupe p-6 flex flex-col justify-between shadow-card hover:shadow-soft hover:border-terracotta/60 transition-all group">
+          <div>
+            <div class="flex items-center justify-between mb-5">
+              <div class="w-12 h-12 rounded-2xl bg-sand border border-taupe text-terracotta flex items-center justify-center text-xl group-hover:bg-terracotta group-hover:text-cream transition-colors">
+                <i class="fa-solid ${srv.icon}"></i>
+              </div>
+              <span class="px-3 py-1 rounded-full bg-olive/10 text-olive text-xs font-bold">${srv.badge}</span>
+            </div>
+            <h3 class="text-xl font-bold text-espresso mb-2">${srv.title}</h3>
+            <p class="text-espressoLight text-sm leading-relaxed mb-5">${srv.description}</p>
+          </div>
+
+          <div class="pt-4 border-t border-taupe">
+            <div class="flex items-center justify-between mb-4">
+              <span class="text-xs font-bold text-espressoLight uppercase tracking-wider">
+                <i class="fa-regular fa-clock mr-1 text-sage"></i> ${srv.duration}
+              </span>
+              <span class="text-xl font-bold text-espresso">$${srv.price}</span>
+            </div>
+            <button 
+              type="button" 
+              onclick="selectServiceAndScroll('${srv.id}')" 
+              class="w-full py-3 px-4 rounded-xl bg-sand hover:bg-terracotta text-espresso hover:text-cream border border-taupe hover:border-terracotta font-bold text-sm transition-colors flex items-center justify-center gap-2 cursor-pointer"
+            >
+              <span>Select Service</span>
+              <i class="fa-solid fa-arrow-right text-xs"></i>
+            </button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function renderHeroLiveSlots() {
+      const today = UPCOMING_DATES[0];
+      document.getElementById('hero-board-date').textContent = `Today • ${today.dateNum} ${today.monthLabel}`;
+
+      const openToday = TIME_SLOTS.filter(slot => !isSlotBooked(today.key, 'any', slot.id));
+      document.getElementById('hero-open-count').textContent = `${openToday.length} spots remaining today`;
+
+      const container = document.getElementById('hero-quick-slots');
+      const previewSlots = openToday.slice(0, 4);
+
+      if (previewSlots.length === 0) {
+        container.innerHTML = `<div class="col-span-2 p-3 rounded-xl bg-sand text-center text-sm text-espressoLight">All slots for today are filled! Check tomorrow's open slots below.</div>`;
+        return;
+      }
+
+      container.innerHTML = previewSlots.map(slot => `
+        <button 
+          type="button" 
+          onclick="quickReserveHeroSlot('${today.key}', '${slot.id}')"
+          class="flex items-center justify-between px-3.5 py-2.5 rounded-xl bg-sand hover:bg-terracotta text-espresso hover:text-cream border border-taupe hover:border-terracotta transition-all text-sm font-bold group cursor-pointer"
+        >
+          <span>${slot.id}</span>
+          <span class="text-xs px-2 py-0.5 rounded-md bg-olive/15 text-olive group-hover:bg-cream/20 group-hover:text-cream">Open</span>
+        </button>
+      `).join('');
+    }
+
+    function renderBookingServicePills() {
+      const container = document.getElementById('booking-service-pills');
+      container.innerHTML = SERVICES.map(srv => {
+        const isSelected = srv.id === state.selectedServiceId;
+        return `
+          <button 
+            type="button" 
+            onclick="setService('${srv.id}')"
+            class="text-left p-4 rounded-2xl border-2 transition-all flex items-start justify-between gap-3 cursor-pointer ${
+              isSelected 
+                ? 'bg-cream border-terracotta shadow-sm' 
+                : 'bg-cream/60 border-taupe hover:border-terracotta/50'
+            }"
+          >
+            <div>
+              <p class="font-bold text-espresso text-base">${srv.title}</p>
+              <p class="text-xs text-espressoLight mt-0.5">${srv.duration} • $${srv.price}</p>
+            </div>
+            <div class="w-5 h-5 rounded-full border-2 flex items-center justify-center shrink-0 mt-0.5 ${
+              isSelected ? 'border-terracotta bg-terracotta text-cream' : 'border-taupe'
+            }">
+              ${isSelected ? '<i class="fa-solid fa-check text-[10px]"></i>' : ''}
+            </div>
+          </button>
+        `;
+      }).join('');
+    }
+
+    function renderStylistCards() {
+      const container = document.getElementById('booking-stylist-grid');
+      container.innerHTML = STYLISTS.map(st => {
+        const isSelected = st.id === state.selectedStylistId;
+        return `
+          <button 
+            type="button" 
+            onclick="setStylist('${st.id}')"
+            class="p-3.5 rounded-2xl border-2 text-center transition-all flex flex-col items-center cursor-pointer ${
+              isSelected 
+                ? 'bg-cream border-terracotta shadow-sm' 
+                : 'bg-cream/60 border-taupe hover:border-terracotta/50'
+            }"
+          >
+            <div class="w-11 h-11 rounded-full ${st.colorClass} font-bold flex items-center justify-center text-sm mb-2 shadow-xs">
+              ${st.avatarText}
+            </div>
+            <p class="font-bold text-espresso text-sm">${st.name}</p>
+            <p class="text-xs text-espressoLight mt-0.5 leading-tight">${st.role}</p>
+          </button>
+        `;
+      }).join('');
+    }
+
+    function renderDateAndTimeSlots() {
+      const dateContainer = document.getElementById('date-selector-strip');
+      dateContainer.innerHTML = UPCOMING_DATES.map(d => {
+        const isSelected = d.key === state.selectedDateKey;
+        return `
+          <button 
+            type="button" 
+            onclick="setDate('${d.key}')"
+            class="py-2.5 px-2 rounded-2xl border-2 text-center transition-all cursor-pointer ${
+              isSelected 
+                ? 'bg-terracotta border-terracotta text-cream shadow-sm' 
+                : 'bg-cream border-taupe text-espresso hover:border-terracotta/60'
+            }"
+          >
+            <span class="block text-[11px] font-bold uppercase opacity-85">${d.dayLabel}</span>
+            <span class="block text-lg font-bold leading-tight my-0.5">${d.dateNum}</span>
+            <span class="block text-[11px] opacity-85">${d.monthLabel}</span>
+          </button>
+        `;
+      }).join('');
+
+      const periods = ['morning', 'afternoon', 'evening'];
+      periods.forEach(period => {
+        const container = document.getElementById(`slots-${period}`);
+        const periodSlots = TIME_SLOTS.filter(s => s.period === period);
+
+        container.innerHTML = periodSlots.map(slot => {
+          const booked = isSlotBooked(state.selectedDateKey, state.selectedStylistId, slot.id);
+          const selected = state.selectedTime === slot.id && !booked;
+
+          if (booked) {
+            return `
+              <button 
+                type="button" 
+                disabled 
+                class="py-3 px-3 rounded-xl bg-taupeLight/60 border border-taupe text-espressoLight/50 text-sm font-semibold flex items-center justify-between cursor-not-allowed line-through"
+              >
+                <span>${slot.id}</span>
+                <span class="text-[11px] no-underline uppercase tracking-wider font-bold">Booked</span>
+              </button>
+            `;
+          }
+
+          return `
+            <button 
+              type="button" 
+              onclick="setTimeSlot('${slot.id}')"
+              class="py-3 px-3.5 rounded-xl border-2 text-sm font-bold flex items-center justify-between transition-all cursor-pointer ${
+                selected 
+                  ? 'bg-olive border-olive text-cream shadow-sm' 
+                  : 'bg-cream border-taupe text-espresso hover:border-olive'
+              }"
+            >
+              <span>${slot.id}</span>
+              <span class="text-[11px] px-2 py-0.5 rounded-md ${
+                selected ? 'bg-cream/20 text-cream' : 'bg-olive/10 text-olive'
+              }">
+                ${selected ? 'Selected' : 'Available'}
+              </span>
+            </button>
+          `;
+        }).join('');
+      });
+    }
+
+    function updateSummaryCard() {
+      const srv = SERVICES.find(s => s.id === state.selectedServiceId);
+      const stylist = STYLISTS.find(st => st.id === state.selectedStylistId);
+      const dateObj = UPCOMING_DATES.find(d => d.key === state.selectedDateKey);
+      const guestName = document.getElementById('client-name').value.trim();
+
+      document.getElementById('summary-service').textContent = srv.title;
+      document.getElementById('summary-duration').textContent = `${srv.duration} private session`;
+      document.getElementById('summary-price').textContent = `$${srv.price}`;
+      document.getElementById('summary-stylist').textContent = stylist.name;
+      document.getElementById('summary-date').textContent = dateObj ? `${dateObj.dayLabel}, ${dateObj.dateNum} ${dateObj.monthLabel}` : '';
+      
+      const timeEl = document.getElementById('summary-time');
+      if (state.selectedTime) {
+        timeEl.textContent = state.selectedTime;
+        timeEl.className = 'font-bold text-olive';
+      } else {
+        timeEl.textContent = 'Select a time slot';
+        timeEl.className = 'font-bold text-terracotta';
+      }
+
+      document.getElementById('summary-guest').textContent = guestName || 'Not entered yet';
+    }
+
+    // =========================================================================
+    // INTERACTION HANDLERS
+    // =========================================================================
+    function setService(serviceId) {
+      state.selectedServiceId = serviceId;
+      renderBookingServicePills();
+      updateSummaryCard();
+      hideError();
+    }
+
+    function selectServiceAndScroll(serviceId) {
+      setService(serviceId);
+      const portal = document.getElementById('booking-portal');
+      portal.scrollIntoView({ behavior: 'smooth' });
+      const srv = SERVICES.find(s => s.id === serviceId);
+      showToast(`Selected "${srv.title}" — pick your preferred date & time.`);
+    }
+
+    function quickReserveHeroSlot(dateKey, timeStr) {
+      state.selectedDateKey = dateKey;
+      state.selectedStylistId = 'any';
+      state.selectedTime = timeStr;
+      renderStylistCards();
+      renderDateAndTimeSlots();
+      updateSummaryCard();
+      document.getElementById('booking-portal').scrollIntoView({ behavior: 'smooth' });
+      showToast(`Slot ${timeStr} pre-selected! Enter your details to confirm.`);
+    }
+
+    function setStylist(stylistId) {
+      state.selectedStylistId = stylistId;
+      if (state.selectedTime && isSlotBooked(state.selectedDateKey, stylistId, state.selectedTime)) {
+        state.selectedTime = null;
+      }
+      renderStylistCards();
+      renderDateAndTimeSlots();
+      updateSummaryCard();
+      hideError();
+    }
+
+    function setDate(dateKey) {
+      state.selectedDateKey = dateKey;
+      if (state.selectedTime && isSlotBooked(dateKey, state.selectedStylistId, state.selectedTime)) {
+        state.selectedTime = null;
+      }
+      renderDateAndTimeSlots();
+      updateSummaryCard();
+      hideError();
+    }
+
+    function setTimeSlot(timeStr) {
+      state.selectedTime = timeStr;
+      renderDateAndTimeSlots();
+      updateSummaryCard();
+      hideError();
+    }
+
+    let toastTimeout;
+    function showToast(message) {
+      const banner = document.getElementById('toast-banner');
+      document.getElementById('toast-message').textContent = message;
+      banner.classList.remove('translate-y-28', 'opacity-0');
+      clearTimeout(toastTimeout);
+      toastTimeout = setTimeout(() => {
+        banner.classList.add('translate-y-28', 'opacity-0');
+      }, 3600);
+    }
+
+    function showError(msg) {
+      const box = document.getElementById('booking-error-box');
+      document.getElementById('booking-error-text').textContent = msg;
+      box.classList.remove('hidden');
+    }
+
+    function hideError() {
+      document.getElementById('booking-error-box').classList.add('hidden');
+    }
+
+    function handleConfirmBooking() {
+      const nameInput = document.getElementById('client-name');
+      const phoneInput = document.getElementById('client-phone');
+      const emailInput = document.getElementById('client-email');
+      const notesInput = document.getElementById('client-notes');
+
+      const name = nameInput.value.trim();
+      const phone = phoneInput.value.trim();
+      const email = emailInput.value.trim();
+
+      if (!state.selectedTime) {
+        showError('Please choose an available time slot in Step 3.');
+        document.getElementById('slots-morning').scrollIntoView({ behavior: 'smooth', block: 'center' });
+        return;
+      }
+
+      if (!name) {
+        showError('Please enter your full name in Step 4.');
+        nameInput.focus();
+        return;
+      }
+
+      if (!phone || phone.length < 7) {
+        showError('Please enter a valid mobile/WhatsApp number for your instant receipt.');
+        phoneInput.focus();
+        return;
+      }
+
+      if (!email || !email.includes('@')) {
+        showError('Please enter a valid email address.');
+        emailInput.focus();
+        return;
+      }
+
+      hideError();
+
+      const bookedTimeStr = state.selectedTime;
+      markSlotAsBooked(state.selectedDateKey, state.selectedStylistId, bookedTimeStr);
+
+      const srv = SERVICES.find(s => s.id === state.selectedServiceId);
+      const stylist = STYLISTS.find(st => st.id === state.selectedStylistId);
+      const dateObj = UPCOMING_DATES.find(d => d.key === state.selectedDateKey);
+      const slotObj = TIME_SLOTS.find(s => s.id === bookedTimeStr);
+      const refId = `#AT-${Math.floor(10000 + Math.random() * 90000)}`;
+
+      state.lastConfirmedBooking = {
+        refId,
+        clientName: name,
+        clientPhone: phone,
+        clientEmail: email,
+        notes: notesInput.value.trim(),
+        serviceTitle: srv.title,
+        durationMins: srv.durationMins,
+        stylistName: stylist.name,
+        dateReadable: dateObj.fullReadable,
+        rawDate: dateObj.rawDate,
+        time: bookedTimeStr,
+        hour24: slotObj ? slotObj.hour24 : 10,
+        min: slotObj ? slotObj.min : 0
+      };
+
+      document.getElementById('modal-ref-id').textContent = refId;
+      document.getElementById('modal-client-name').textContent = name;
+      document.getElementById('modal-client-phone').textContent = phone;
+      document.getElementById('modal-service').textContent = srv.title;
+      document.getElementById('modal-stylist').textContent = stylist.name;
+      document.getElementById('modal-date').textContent = dateObj.fullReadable;
+      document.getElementById('modal-time').textContent = bookedTimeStr;
+
+      state.selectedTime = null;
+      renderHeroLiveSlots();
+      renderDateAndTimeSlots();
+      updateSummaryCard();
+
+      const modal = document.getElementById('confirmation-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeConfirmationModal() {
+      const modal = document.getElementById('confirmation-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    // iOS-Compatible Clipboard Copy (Modern Clipboard API + iOS setSelectionRange fallback)
+    async function copyReferenceId() {
+      const refText = document.getElementById('modal-ref-id').textContent;
+      
+      if (navigator.clipboard && window.isSecureContext) {
+        try {
+          await navigator.clipboard.writeText(refText);
+          showToast(`Booking ID ${refText} copied to clipboard!`);
+          return;
+        } catch (err) {
+          // Fall through to iOS input selection fallback
+        }
+      }
+
+      const tempInput = document.createElement('input');
+      tempInput.value = refText;
+      tempInput.setAttribute('readonly', '');
+      tempInput.style.position = 'fixed';
+      tempInput.style.opacity = '0';
+      document.body.appendChild(tempInput);
+      tempInput.focus();
+      tempInput.select();
+      tempInput.setSelectionRange(0, 99999); // Required for iOS Safari
+
+      try {
+        document.execCommand('copy');
+        showToast(`Booking ID ${refText} copied to clipboard!`);
+      } catch (err) {
+        showToast(`Booking Reference: ${refText}`);
+      }
+      document.body.removeChild(tempInput);
+    }
+
+    // iOS Safari & Apple Calendar Compatible .ics Handler
+    function downloadCalendarInvite() {
+      if (!state.lastConfirmedBooking) return;
+      const b = state.lastConfirmedBooking;
+      
+      const start = new Date(
+        b.rawDate.getFullYear(),
+        b.rawDate.getMonth(),
+        b.rawDate.getDate(),
+        b.hour24,
+        b.min,
+        0
+      );
+      const end = new Date(start.getTime() + b.durationMins * 60000);
+
+      const formatICSDate = (dt) => {
+        const yyyy = dt.getFullYear();
+        const mm = String(dt.getMonth() + 1).padStart(2, '0');
+        const dd = String(dt.getDate()).padStart(2, '0');
+        const hh = String(dt.getHours()).padStart(2, '0');
+        const min = String(dt.getMinutes()).padStart(2, '0');
+        return `${yyyy}${mm}${dd}T${hh}${min}00`;
+      };
+
+      const icsContent = [
+        'BEGIN:VCALENDAR',
+        'VERSION:2.0',
+        'PRODID:-//Atelier Terra//Fashion Booking//EN',
+        'CALSCALE:GREGORIAN',
+        'METHOD:PUBLISH',
+        'BEGIN:VEVENT',
+        `UID:${b.refId.replace('#', '')}@atelierterra.com`,
+        `DTSTAMP:${formatICSDate(new Date())}`,
+        `DTSTART:${formatICSDate(start)}`,
+        `DTEND:${formatICSDate(end)}`,
+        `SUMMARY:Atelier Terra: ${b.serviceTitle}`,
+        `DESCRIPTION:Booking Ref: ${b.refId}\\nStylist: ${b.stylistName}\\nTime: ${b.time}\\nReserved online via Atelier Terra Direct Portal.`,
+        'LOCATION:Suite 3A, Heritage Courtyard, Alam Nusantara, Shah Alam',
+        'END:VEVENT',
+        'END:VCALENDAR'
+      ].join('\r\n');
+
+      const isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent) ||
+        (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+
+      if (isIOS) {
+        // iOS Safari opens data:text/calendar directly in Apple Calendar
+        const dataUri = 'data:text/calendar;charset=utf8,' + encodeURIComponent(icsContent);
+        window.location.href = dataUri;
+        showToast('Opening Apple Calendar...');
+      } else {
+        const blob = new Blob([icsContent], { type: 'text/calendar;charset=utf-8' });
+        const url = URL.createObjectURL(blob);
+        const link = document.createElement('a');
+        link.href = url;
+        link.setAttribute('download', `Atelier-Terra-${b.refId.replace('#', '')}.ics`);
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+        URL.revokeObjectURL(url);
+        showToast('Calendar invite downloaded!');
+      }
+    }
+
+    // =========================================================================
+    // INITIALIZATION
+    // =========================================================================
+    window.addEventListener('DOMContentLoaded', () => {
+      seedInitialBookings();
+      renderServicesShowcase();
+      renderHeroLiveSlots();
+      renderBookingServicePills();
+      renderStylistCards();
+      renderDateAndTimeSlots();
+      updateSummaryCard();
+
+      document.getElementById('client-name').addEventListener('input', updateSummaryCard);
+
+      // Mobile menu toggle & auto-close on link tap
+      const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+      const mobileMenu = document.getElementById('mobile-menu');
+      mobileMenuBtn.addEventListener('click', () => {
+        mobileMenu.classList.toggle('hidden');
+      });
+      document.querySelectorAll('.mobile-nav-link').forEach(link => {
+        link.addEventListener('click', () => mobileMenu.classList.add('hidden'));
+      });
+
+      document.getElementById('confirm-booking-btn').addEventListener('click', handleConfirmBooking);
+      document.getElementById('close-modal-btn').addEventListener('click', closeConfirmationModal);
+      document.getElementById('book-another-btn').addEventListener('click', () => {
+        closeConfirmationModal();
+        document.getElementById('client-notes').value = '';
+        showToast('Ready to reserve another session!');
+      });
+      document.getElementById('copy-ref-btn').addEventListener('click', copyReferenceId);
+      document.getElementById('download-ics-btn').addEventListener('click', downloadCalendarInvite);
+
+      document.getElementById('confirmation-modal').addEventListener('click', (e) => {
+        if (e.target.id === 'confirmation-modal') {
+          closeConfirmationModal();
+        }
+      });
+    });
+  </script>
+</body>
+</html>
