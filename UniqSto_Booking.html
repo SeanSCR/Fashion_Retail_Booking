@@ -12,7 +12,7 @@
   <meta name="format-detection" content="telephone=no" />
   <meta name="theme-color" content="#F5EFE6" />
 
-  <title>ATELIER TERRA | Fashion Styling & Bespoke Fitting Reservations</title>
+  <title>UNIQSTO | Fashion Styling & Bespoke Fitting Reservations</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <!-- Font Awesome for clean UI & fashion icons -->
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
@@ -114,7 +114,7 @@
             <i class="fa-solid fa-scissors text-lg"></i>
           </div>
           <div>
-            <span class="block text-xl font-bold tracking-widest text-espresso leading-none">ATELIER TERRA</span>
+            <span class="block text-xl font-bold tracking-widest text-espresso leading-none">UNIQSTO</span>
             <span class="block text-xs tracking-wider text-espressoLight uppercase mt-0.5">Fashion & Bespoke Studio</span>
           </div>
         </a>
@@ -215,7 +215,7 @@
             <div class="relative rounded-2xl overflow-hidden mb-5 border border-taupe/70 h-44 bg-taupeLight">
               <img 
                 src="https://images.unsplash.com/photo-1558769132-cb1aea458c5e?auto=format&fit=crop&w=900&q=80" 
-                onerror="this.onerror=null;this.src='https://placehold.co/800x400/EAE1D5/3A2E25?text=Atelier+Terra+Private+Suite';" 
+                onerror="this.onerror=null;this.src='https://placehold.co/800x400/EAE1D5/3A2E25?text=UniqSto+Private+Suite';" 
                 alt="UniqSto Warm Fashion Studio Interior" 
                 class="w-full h-full object-cover"
               />
@@ -317,7 +317,7 @@
           <span class="w-8 h-8 rounded-full bg-olive text-cream flex items-center justify-center shrink-0">
             <i class="fa-solid fa-bolt"></i>
           </span>
-          <span class="text-sm sm:text-base"><strong class="text-espresso">Atelier Direct Portal:</strong> 30-second self-booking, guaranteed private suite, instant pass.</span>
+          <span class="text-sm sm:text-base"><strong class="text-espresso">UniqSto Direct Portal:</strong> 30-second self-booking, guaranteed private suite, instant pass.</span>
         </div>
       </div>
     </div>
@@ -544,7 +544,7 @@
             <div class="w-9 h-9 rounded-xl bg-terracotta text-cream flex items-center justify-center">
               <i class="fa-solid fa-scissors"></i>
             </div>
-            <span class="text-xl font-bold tracking-widest">ATELIER TERRA</span>
+            <span class="text-xl font-bold tracking-widest">UNIQSTO</span>
           </div>
           <p class="text-cream/80 text-base leading-relaxed max-w-sm">
             Modern bespoke tailoring, bridal couture consultations, and personal wardrobe styling—reserved effortlessly online with zero DM delays.
@@ -581,7 +581,7 @@
       </div>
 
       <div class="pt-6 flex flex-col sm:flex-row items-center justify-between text-sm text-cream/65 gap-4">
-        <p>© 2026 ATELIER TERRA Fashion Studio. All rights reserved.</p>
+        <p>© 2026 UNIQSTO Fashion Studio. All rights reserved.</p>
         <p>Direct Online Reservation System • Powered by Instant Sync</p>
       </div>
     </div>
@@ -1261,7 +1261,7 @@
         'CALSCALE:GREGORIAN',
         'METHOD:PUBLISH',
         'BEGIN:VEVENT',
-        `UID:${b.refId.replace('#', '')}@atelierterra.com`,
+        `UID:${b.refId.replace('#', '')}@uniqsto.com`,
         `DTSTAMP:${formatICSDate(new Date())}`,
         `DTSTART:${formatICSDate(start)}`,
         `DTEND:${formatICSDate(end)}`,
@@ -1285,7 +1285,7 @@
         const url = URL.createObjectURL(blob);
         const link = document.createElement('a');
         link.href = url;
-        link.setAttribute('download', `Atelier-Terra-${b.refId.replace('#', '')}.ics`);
+        link.setAttribute('download', `UniqSto-${b.refId.replace('#', '')}.ics`);
         document.body.appendChild(link);
         link.click();
         document.body.removeChild(link);
