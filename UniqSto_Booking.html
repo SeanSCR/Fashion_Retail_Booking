@@ -204,7 +204,7 @@
             <div class="flex items-center justify-between pb-5 mb-5 border-b border-taupe">
               <div>
                 <span class="text-xs font-bold uppercase tracking-wider text-sage">Live Studio Board</span>
-                <h2 class="text-xl font-bold text-espresso mt-0.5" id="hero-board-date">Today's Open Fitting Suites</h2>
+                <h2 class="text-xl font-bold text-espresso mt-0.5" id="hero-board-date">Next Open Fitting Suites</h2>
               </div>
               <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-olive/10 text-olive text-xs font-bold">
                 <i class="fa-solid fa-circle text-[8px]"></i> Live Sync
@@ -231,7 +231,7 @@
             <div class="space-y-3">
               <div class="flex items-center justify-between text-sm font-semibold text-espressoLight">
                 <span>Next Available Slots:</span>
-                <span class="text-terracotta" id="hero-open-count">4 spots remaining today</span>
+                <span class="text-terracotta" id="hero-open-count">spots remaining</span>
               </div>
 
               <div id="hero-quick-slots" class="grid grid-cols-2 gap-2.5">
@@ -401,7 +401,7 @@
 
             <!-- Horizontal Upcoming Dates Strip -->
             <div class="mb-6">
-              <label class="block text-sm font-bold text-espressoLight mb-2.5">Select Appointment Date (Next 7 Days)</label>
+              <label class="block text-sm font-bold text-espressoLight mb-2.5">Select Appointment Date (Open Days Only — Closed Mon – Wed)</label>
               <div id="date-selector-strip" class="grid grid-cols-3 sm:grid-cols-7 gap-2.5">
                 <!-- Date pills populated by JS -->
               </div>
@@ -410,15 +410,11 @@
             <!-- Time Slots Grouped by Period -->
             <div class="space-y-4">
               <div>
-                <p class="text-xs font-bold uppercase tracking-wider text-espressoLight mb-2">Morning Sessions</p>
-                <div id="slots-morning" class="grid grid-cols-2 sm:grid-cols-3 gap-2.5"></div>
-              </div>
-              <div>
-                <p class="text-xs font-bold uppercase tracking-wider text-espressoLight mb-2">Afternoon Sessions</p>
+                <p class="text-xs font-bold uppercase tracking-wider text-espressoLight mb-2">Afternoon Sessions (3:00 PM – 5:15 PM)</p>
                 <div id="slots-afternoon" class="grid grid-cols-2 sm:grid-cols-3 gap-2.5"></div>
               </div>
               <div>
-                <p class="text-xs font-bold uppercase tracking-wider text-espressoLight mb-2">Evening Sessions</p>
+                <p class="text-xs font-bold uppercase tracking-wider text-espressoLight mb-2">Evening Sessions (6:00 PM – 6:45 PM)</p>
                 <div id="slots-evening" class="grid grid-cols-2 sm:grid-cols-3 gap-2.5"></div>
               </div>
             </div>
@@ -560,7 +556,7 @@
           </p>
           <p class="text-cream/85 text-base flex items-center gap-2.5">
             <i class="fa-regular fa-clock text-terracotta"></i>
-            <span>Tue – Sun: 10:00 AM – 8:00 PM (Closed Mondays)</span>
+            <span>Thu – Sun: 3:00 PM – 7:00 PM (Closed Mon – Wed)</span>
           </p>
         </div>
 
@@ -743,14 +739,16 @@
       }
     ];
 
+    // Open Thu – Sun, 3:00 PM – 7:00 PM (closed Mon – Wed)
+    const CLOSED_DOW = [1, 2, 3]; // Mon, Tue, Wed
+
     const TIME_SLOTS = [
-      { id: '10:00 AM', hour24: 10, min: 0, period: 'morning' },
-      { id: '11:30 AM', hour24: 11, min: 30, period: 'morning' },
-      { id: '01:30 PM', hour24: 13, min: 30, period: 'afternoon' },
       { id: '03:00 PM', hour24: 15, min: 0, period: 'afternoon' },
+      { id: '03:45 PM', hour24: 15, min: 45, period: 'afternoon' },
       { id: '04:30 PM', hour24: 16, min: 30, period: 'afternoon' },
-      { id: '06:30 PM', hour24: 18, min: 30, period: 'evening' },
-      { id: '07:45 PM', hour24: 19, min: 45, period: 'evening' }
+      { id: '05:15 PM', hour24: 17, min: 15, period: 'afternoon' },
+      { id: '06:00 PM', hour24: 18, min: 0, period: 'evening' },
+      { id: '06:45 PM', hour24: 18, min: 45, period: 'evening' }
     ];
 
     // Generate next 7 upcoming days using local date components (avoids UTC timezone shift on iOS)
@@ -760,8 +758,10 @@
       const monthNames = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
       const baseDate = new Date();
 
-      for (let i = 0; i < 7; i++) {
+      // Collect the next 8 open days (studio opens Thu – Sun only), scanning up to 4 weeks ahead
+      for (let i = 0; days.length < 8 && i < 28; i++) {
         const d = new Date(baseDate.getFullYear(), baseDate.getMonth(), baseDate.getDate() + i);
+        if (CLOSED_DOW.includes(d.getDay())) continue;
         const yyyy = d.getFullYear();
         const mm = String(d.getMonth() + 1).padStart(2, '0');
         const dd = String(d.getDate()).padStart(2, '0');
@@ -798,14 +798,14 @@
       const d1 = UPCOMING_DATES[1].key;
       const d2 = UPCOMING_DATES[2].key;
 
-      state.bookedSlots[`${d0}|any`] = ['11:30 AM', '03:00 PM'];
-      state.bookedSlots[`${d0}|hannah`] = ['10:00 AM', '03:00 PM', '06:30 PM'];
-      state.bookedSlots[`${d0}|amir`] = ['11:30 AM', '01:30 PM'];
-      state.bookedSlots[`${d0}|sofia`] = ['04:30 PM'];
+      state.bookedSlots[`${d0}|any`] = ['03:45 PM', '05:15 PM'];
+      state.bookedSlots[`${d0}|hannah`] = ['03:00 PM', '03:45 PM', '06:00 PM'];
+      state.bookedSlots[`${d0}|amir`] = ['04:30 PM', '05:15 PM'];
+      state.bookedSlots[`${d0}|sofia`] = ['06:45 PM'];
 
-      state.bookedSlots[`${d1}|any`] = ['01:30 PM'];
-      state.bookedSlots[`${d1}|hannah`] = ['01:30 PM', '04:30 PM'];
-      state.bookedSlots[`${d2}|amir`] = ['10:00 AM', '06:30 PM'];
+      state.bookedSlots[`${d1}|any`] = ['04:30 PM'];
+      state.bookedSlots[`${d1}|hannah`] = ['05:15 PM', '06:00 PM'];
+      state.bookedSlots[`${d2}|amir`] = ['03:00 PM', '06:45 PM'];
     }
 
     function isSlotBooked(dateKey, stylistId, timeStr) {
@@ -867,24 +867,24 @@
     }
 
     function renderHeroLiveSlots() {
-      const today = UPCOMING_DATES[0];
-      document.getElementById('hero-board-date').textContent = `Today • ${today.dateNum} ${today.monthLabel}`;
+      const nextOpen = UPCOMING_DATES[0];
+      document.getElementById('hero-board-date').textContent = `${nextOpen.dayLabel} • ${nextOpen.dateNum} ${nextOpen.monthLabel}`;
 
-      const openToday = TIME_SLOTS.filter(slot => !isSlotBooked(today.key, 'any', slot.id));
-      document.getElementById('hero-open-count').textContent = `${openToday.length} spots remaining today`;
+      const openToday = TIME_SLOTS.filter(slot => !isSlotBooked(nextOpen.key, 'any', slot.id));
+      document.getElementById('hero-open-count').textContent = `${openToday.length} spots remaining`;
 
       const container = document.getElementById('hero-quick-slots');
       const previewSlots = openToday.slice(0, 4);
 
       if (previewSlots.length === 0) {
-        container.innerHTML = `<div class="col-span-2 p-3 rounded-xl bg-sand text-center text-sm text-espressoLight">All slots for today are filled! Check tomorrow's open slots below.</div>`;
+        container.innerHTML = `<div class="col-span-2 p-3 rounded-xl bg-sand text-center text-sm text-espressoLight">All slots are filled! Check other open dates below.</div>`;
         return;
       }
 
       container.innerHTML = previewSlots.map(slot => `
         <button 
           type="button" 
-          onclick="quickReserveHeroSlot('${today.key}', '${slot.id}')"
+          onclick="quickReserveHeroSlot('${nextOpen.key}', '${slot.id}')"
           class="flex items-center justify-between px-3.5 py-2.5 rounded-xl bg-sand hover:bg-terracotta text-espresso hover:text-cream border border-taupe hover:border-terracotta transition-all text-sm font-bold group cursor-pointer"
         >
           <span>${slot.id}</span>
@@ -966,7 +966,7 @@
         `;
       }).join('');
 
-      const periods = ['morning', 'afternoon', 'evening'];
+      const periods = ['afternoon', 'evening'];
       periods.forEach(period => {
         const container = document.getElementById(`slots-${period}`);
         const periodSlots = TIME_SLOTS.filter(s => s.period === period);
@@ -1124,7 +1124,7 @@
 
       if (!state.selectedTime) {
         showError('Please choose an available time slot in Step 3.');
-        document.getElementById('slots-morning').scrollIntoView({ behavior: 'smooth', block: 'center' });
+        document.getElementById('slots-afternoon').scrollIntoView({ behavior: 'smooth', block: 'center' });
         return;
       }
 
@@ -1267,7 +1267,7 @@
         `DTEND:${formatICSDate(end)}`,
         `SUMMARY:UniqSto: ${b.serviceTitle}`,
         `DESCRIPTION:Booking Ref: ${b.refId}\\nStylist: ${b.stylistName}\\nTime: ${b.time}\\nReserved online via UniqSto Direct Portal.`,
-        'LOCATION:No. 2A-2\\, First Floor\\, Jalan PJU 5/9\\, Dataran Sunway\\, Kota Damansara\\, 47810 Petaling Jaya\\, Selangor',
+        'LOCATION:No. 2A-2, First Floor, Jalan PJU 5/9, Dataran Sunway, Kota Damansara, 47810 Petaling Jaya, Selangor',
         'END:VEVENT',
         'END:VCALENDAR'
       ].join('\r\n');
